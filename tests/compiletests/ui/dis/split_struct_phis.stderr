@@ -1,0 +1,60 @@
+          %1 = OpFunction %2 None %3
+          %4 = OpLabel
+          %6 = OpLoad %7 %8
+               OpBranch %9
+          %9 = OpLabel
+         %10 = OpPhi %7 %11 %4 %12 %13
+         %14 = OpPhi %7 %6 %4 %15 %13
+         %16 = OpPhi %7 %11 %4 %17 %13
+               OpLoopMerge %18 %13 None
+               OpBranch %19
+         %19 = OpLabel
+         %21 = OpULessThan %22 %10 %14
+               OpSelectionMerge %23 None
+               OpBranchConditional %21 %24 %25
+         %24 = OpLabel
+               OpSelectionMerge %26 None
+               OpBranchConditional %27 %28 %29
+         %28 = OpLabel
+         %31 = OpIAdd %7 %10 %32
+         %33 = OpULessThan %22 %31 %10
+               OpSelectionMerge %34 None
+               OpBranchConditional %33 %35 %36
+         %35 = OpLabel
+               OpReturn
+         %36 = OpLabel
+               OpBranch %34
+         %34 = OpLabel
+               OpBranch %26
+         %29 = OpLabel
+               OpBranch %26
+         %26 = OpLabel
+         %37 = OpIAdd %7 %10 %32
+               OpBranch %23
+         %25 = OpLabel
+               OpBranch %18
+         %23 = OpLabel
+         %38 = OpPhi %7 %32 %26
+         %39 = OpPhi %7 %10 %26
+         %12 = OpPhi %7 %37 %26
+         %15 = OpPhi %7 %14 %26
+         %41 = OpBitcast %42 %38
+         %43 = OpINotEqual %22 %41 %44
+               OpSelectionMerge %45 None
+               OpBranchConditional %43 %46 %47
+         %46 = OpLabel
+         %48 = OpIMul %7 %39 %39
+         %49 = OpIAdd %7 %16 %48
+               OpBranch %45
+         %47 = OpLabel
+               OpBranch %18
+         %45 = OpLabel
+         %17 = OpPhi %7 %49 %46
+               OpBranch %13
+         %13 = OpLabel
+               OpBranchConditional %43 %9 %18
+         %18 = OpLabel
+         %50 = OpPhi %7 %16 %13 %16 %25 %16 %47
+               OpStore %51 %50
+               OpReturn
+               OpFunctionEnd

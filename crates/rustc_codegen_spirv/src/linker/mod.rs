@@ -14,6 +14,7 @@ mod peephole_opts;
 mod simple_passes;
 mod specializer;
 mod spirt_passes;
+mod split_struct_phis;
 mod thread_loop_exits;
 mod zombies;
 
@@ -657,6 +658,12 @@ pub fn link(
     {
         let _timer = sess.timer("thread_loop_exits");
         thread_loop_exits::thread_loop_exits(&mut output);
+    }
+
+    // This is after `thread_loop_exits`, because on its own it makes some loops slower through `naga`
+    {
+        let _timer = sess.timer("split_struct_phis");
+        split_struct_phis::split_struct_phis(&mut output);
     }
 
     {
